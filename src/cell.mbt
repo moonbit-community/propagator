@@ -50,9 +50,10 @@ pub fn[T] Cell::write(self : Cell[T], val : T) -> Unit raise MergeError {
           if contradiction.support.is_empty() {
             raise MergeError(contradiction.err_msg)
           } else {
-            raise MergeError(
-              "\{contradiction.err_msg}, supported by \{contradiction.support.iter().collect()}",
-            )
+            let message = StringBuilder()
+            message.write_string("\{contradiction.err_msg}, supported by ")
+            (message as &Logger).write_iter(contradiction.support.iter())
+            raise MergeError(message.to_string())
           }
       }
   }
