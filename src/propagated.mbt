@@ -8,7 +8,10 @@ fn[T : Eq + Show] merge_default(l : T, r : T) -> Change[T] {
   if l == r {
     Change(false, l)
   } else {
-    Contradiction(support=@immutset.new(), err_msg="merge: \{l} != \{r}")
+    Contradiction(
+      support=@immutset.SortedSet::empty(),
+      err_msg="merge: \{l} != \{r}",
+    )
   }
 }
 
@@ -74,7 +77,10 @@ pub impl Propagated for Float with fn merge(self, other) {
   } else if (self - other).abs() < 0.000_001 {
     Change(false, self)
   } else {
-    Contradiction(support=@immutset.new(), err_msg="merge: \{self} != \{other}")
+    Contradiction(
+      support=@immutset.SortedSet::empty(),
+      err_msg="merge: \{self} != \{other}",
+    )
   }
 }
 
@@ -90,7 +96,10 @@ pub impl Propagated for Double with fn merge(self, other) {
   } else if (self - other).abs() < 0.000_000_001 {
     Change(false, self)
   } else {
-    Contradiction(support=@immutset.new(), err_msg="merge: \{self} != \{other}")
+    Contradiction(
+      support=@immutset.SortedSet::empty(),
+      err_msg="merge: \{self} != \{other}",
+    )
   }
 }
 
